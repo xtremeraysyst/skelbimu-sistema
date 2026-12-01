@@ -1,0 +1,16 @@
+# Priklausomybės ir build failai
+node_modules/
+dist/
+
+# Aplinkos kintamieji (slapti raktai)
+.env
+
+# Vietinė SQLite duomenų bazė
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# OS failai
+.DS_Store
+Thumbs.db
