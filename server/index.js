@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const db = require("./db");
 const authRoutes = require("./routes/auth");
+const listingsRoutes = require("./routes/listings");
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -33,6 +34,7 @@ app.get("/api/health", (req, res) => {
 // TODO (2 etapas): čia pridėsime registracijos, prisijungimo ir atsijungimo maršrutus (/api/auth/...)
 // TODO (3-4 etapai): čia pridėsime skelbimų CRUD maršrutus (/api/listings/...)
 app.use("/api/auth", authRoutes);
+app.use("/api/listings", listingsRoutes);
 
 app.listen(PORT, () => {
   console.log(`Serveris paleistas adresu: http://localhost:${PORT}`);
