@@ -24,18 +24,40 @@ function HomePage({ user }) {
 
   return (
     <section>
-      <div className="page-header">
-        <h2>Visi skelbimai</h2>
-        {user && (
+      <div className="hero">
+        <div className="hero-text">
+          <h1>Rask arba patalpink skelbimą</h1>
+          <p>
+            Peržiūrėk visus pasiūlymus arba prisijunk, kad galėtum kurti ir
+            valdyti savo skelbimus.
+          </p>
+        </div>
+
+        {user ? (
           <Link to="/create" className="btn btn-primary">
             + Naujas skelbimas
+          </Link>
+        ) : (
+          <Link to="/register" className="btn btn-primary">
+            Registruotis ir įkelti
           </Link>
         )}
       </div>
 
+      <div className="section-bar">
+        <h2>Visi skelbimai</h2>
+        <span className="count-pill">Iš viso: {listings.length}</span>
+      </div>
+
       {listings.length === 0 ? (
-        <div className="card">
-          <p>Šiuo metu skelbimų nėra.</p>
+        <div className="card empty-state">
+          <h3>Skelbimų kol kas nėra</h3>
+          <p>Būk pirmas ir patalpink naują pasiūlymą.</p>
+          {user && (
+            <Link to="/create" className="btn btn-primary">
+              + Sukurti pirmą skelbimą
+            </Link>
+          )}
         </div>
       ) : (
         <div className="listings-grid">
@@ -43,31 +65,36 @@ function HomePage({ user }) {
             const isOwner = user && Number(user.id) === Number(item.user_id);
 
             return (
-              <article key={item.id} className="card listing-card">
+              <article
+                key={item.id}
+                className="card listing-card listing-card-hover"
+              >
                 <div className="listing-top">
-                  <h3>{item.title}</h3>
+                  <h3 className="listing-title">{item.title}</h3>
                   <span className="price">
                     {Number(item.price).toFixed(2)} €
                   </span>
                 </div>
 
                 <p className="description">
-                  {item.description.length > 120
-                    ? item.description.slice(0, 120) + "..."
+                  {item.description.length > 130
+                    ? item.description.slice(0, 130) + "..."
                     : item.description}
                 </p>
 
+                <div className="listing-divider" />
+
                 <div className="listing-meta">
-                  <span>Autorius: {item.author_email}</span>
+                  <span>{item.author_email}</span>
                   {isOwner && <span className="badge">Tavo skelbimas</span>}
                 </div>
 
                 <div className="actions">
                   <Link
                     to={`/listings/${item.id}`}
-                    className="btn btn-secondary"
+                    className="btn btn-secondary btn-full"
                   >
-                    Peržiūrėti
+                    Peržiūrėti skelbimą
                   </Link>
                 </div>
               </article>

@@ -1,3 +1,29 @@
+/* === TEMOS SPALVOS (per praktiką užtenka pakeisti čia) === */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+
+  --price-text: #047857;
+  --price-bg: #ecfdf5;
+
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-bg: #fef2f2;
+
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-hover:
+    0 10px 25px -5px rgba(15, 23, 42, 0.08),
+    0 4px 10px -6px rgba(15, 23, 42, 0.05);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,19 +32,28 @@
 
 body {
   font-family:
+    "Inter",
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
-    Roboto,
     sans-serif;
-  background-color: #f3f4f6;
-  color: #1f2937;
-  line-height: 1.5;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
 }
 
 a {
-  color: #2563eb;
+  color: var(--primary);
   text-decoration: none;
 }
 
@@ -26,75 +61,177 @@ a:hover {
   text-decoration: underline;
 }
 
-.container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1rem;
+/* === PAGRINDINIS IŠDĖSTYMAS === */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.header {
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+/* === PRILIMPANTI NAVIGACIJA === */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 0;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid #d1d5db;
+  min-height: 68px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .logo {
-  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--text);
+  letter-spacing: -0.02em;
 }
 
 .logo:hover {
   text-decoration: none;
 }
 
+.logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
 .nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.75rem;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: #f1f5f9;
+  text-decoration: none;
 }
 
 .user-email {
-  font-size: 0.9rem;
-  color: #4b5563;
-  background: #e5e7eb;
-  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.75rem;
   border-radius: 999px;
 }
 
-.page-header {
+/* === HERO BLOKAS === */
+.hero {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, var(--primary-soft) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.hero-text h1 {
+  font-size: 1.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.hero-text p {
+  color: var(--text-muted);
+  max-width: 540px;
+}
+
+.section-bar {
+  display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
   margin-bottom: 1.25rem;
 }
 
+.count-pill {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* === KORTELĖS IR TINKLELIS === */
 .card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 1.25rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
 }
 
 .listings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 1.25rem;
 }
 
 .listing-card {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
+}
+
+.listing-card-hover {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.listing-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: #cbd5e1;
 }
 
 .listing-top {
@@ -104,17 +241,32 @@ a:hover {
   gap: 0.75rem;
 }
 
+.listing-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
 .price {
   font-weight: 700;
-  color: #059669;
+  font-size: 0.95rem;
+  color: var(--price-text);
+  background: var(--price-bg);
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
   white-space: nowrap;
-  font-size: 1.05rem;
 }
 
 .description {
-  color: #4b5563;
+  color: var(--text-muted);
+  font-size: 0.95rem;
   flex-grow: 1;
   white-space: pre-line;
+}
+
+.listing-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.15rem 0;
 }
 
 .listing-meta {
@@ -123,79 +275,124 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.85rem;
-  color: #6b7280;
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
 .badge {
-  background: #dbeafe;
-  color: #1e40af;
-  padding: 0.15rem 0.5rem;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 600;
 }
 
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* === FORMOS === */
 .form-card {
   max-width: 520px;
-  margin: 0 auto;
+  margin: 0.5rem auto 0;
+  padding: 2rem;
+}
+
+.form-card h2 {
+  font-size: 1.5rem;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  font-weight: 500;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .field input,
 .field textarea {
   width: 100%;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text);
   font: inherit;
+  font-weight: 400;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .field input:focus,
 .field textarea:focus {
-  outline: 2px solid #93c5fd;
-  border-color: #2563eb;
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .form-footer {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
   font-size: 0.9rem;
-  color: #4b5563;
+  color: var(--text-muted);
+  text-align: center;
 }
 
+/* === MYGTUKAI === */
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.65rem;
   margin-top: 0.5rem;
 }
 
 .btn {
-  display: inline-block;
-  padding: 0.55rem 1rem;
-  border-radius: 6px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
   border: 1px solid transparent;
   font: inherit;
-  font-weight: 500;
+  font-size: 0.92rem;
+  font-weight: 600;
   cursor: pointer;
-  text-align: center;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .btn:hover {
   text-decoration: none;
-  opacity: 0.92;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn:disabled {
@@ -203,54 +400,111 @@ a:hover {
   cursor: not-allowed;
 }
 
+.btn-sm {
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.86rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
 .btn-primary {
-  background: #2563eb;
+  background: var(--primary);
   color: #ffffff;
 }
 
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
 .btn-secondary {
-  background: #e5e7eb;
-  color: #111827;
+  background: #f1f5f9;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
 }
 
 .btn-outline {
   background: transparent;
-  border-color: #d1d5db;
-  color: #374151;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.btn-outline:hover {
+  background: #f8fafc;
+  color: var(--text);
+  border-color: #cbd5e1;
 }
 
 .btn-danger {
-  background: #dc2626;
+  background: var(--danger);
   color: #ffffff;
 }
 
+.btn-danger:hover {
+  background: var(--danger-hover);
+}
+
+/* === PRANEŠIMAI IR APAČIA === */
 .alert {
-  padding: 0.75rem;
-  border-radius: 6px;
-  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
 .alert.error {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #fecaca;
 }
 
 .info-text {
-  color: #4b5563;
-  padding: 1rem 0;
+  color: var(--text-muted);
+  padding: 1.5rem 0;
+  text-align: center;
 }
 
-@media (max-width: 600px) {
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.25rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* === PRITAIKYMAS TELEFONUI === */
+@media (max-width: 640px) {
+  .hero {
+    padding: 1.4rem;
   }
 
-  .nav {
+  .hero-text h1 {
+    font-size: 1.45rem;
+  }
+
+  .hero .btn {
     width: 100%;
   }
 
+  .form-card {
+    padding: 1.4rem;
+  }
+
   .actions .btn {
-    flex: 1;
+    flex: 1 1 100%;
   }
 }

@@ -11,7 +11,6 @@ function App() {
   const [authChecked, setAuthChecked] = useState(false);
   const navigate = useNavigate();
 
-  // Perkrovus puslapį patikriname, ar localStorage esantis žetonas dar galioja
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) {
@@ -37,7 +36,7 @@ function App() {
     try {
       await apiRequest("/auth/logout", { method: "POST" });
     } catch {
-      // Net jei serveris nepasiekiamas, vis tiek ištriname žetoną naršyklėje
+      // Ištriname žetoną naršyklėje net jei serveris nepasiekiamas
     }
     localStorage.removeItem("token");
     setUser(null);
@@ -53,39 +52,48 @@ function App() {
   }
 
   return (
-    <div className="container">
-      <header className="header">
-        <Link to="/" className="logo">
-          Skelbimų sistema
-        </Link>
+    <div className="app-shell">
+      <header className="navbar">
+        <div className="container navbar-inner">
+          <Link to="/" className="logo">
+            <span className="logo-dot" />
+            Skelbimų sistema
+          </Link>
 
-        <nav className="nav">
-          <Link to="/">Skelbimai</Link>
+          <nav className="nav">
+            <Link to="/" className="nav-link">
+              Skelbimai
+            </Link>
 
-          {user ? (
-            <>
-              <Link to="/create">Naujas skelbimas</Link>
-              <span className="user-email">{user.email}</span>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="btn btn-outline"
-              >
-                Atsijungti
-              </button>
-            </>
-          ) : (
-            <>
-              <Link to="/login">Prisijungti</Link>
-              <Link to="/register" className="btn btn-primary">
-                Registruotis
-              </Link>
-            </>
-          )}
-        </nav>
+            {user ? (
+              <>
+                <Link to="/create" className="btn btn-primary btn-sm">
+                  + Naujas skelbimas
+                </Link>
+                <span className="user-email">{user.email}</span>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="btn btn-outline btn-sm"
+                >
+                  Atsijungti
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="nav-link">
+                  Prisijungti
+                </Link>
+                <Link to="/register" className="btn btn-primary btn-sm">
+                  Registruotis
+                </Link>
+              </>
+            )}
+          </nav>
+        </div>
       </header>
 
-      <main>
+      <main className="container main-content">
         <Routes>
           <Route path="/" element={<HomePage user={user} />} />
           <Route
@@ -108,6 +116,13 @@ function App() {
           <Route path="/edit/:id" element={<ListingFormPage user={user} />} />
         </Routes>
       </main>
+
+      <footer className="footer">
+        <div className="container footer-inner">
+          <span>Skelbimų sistema</span>
+          <span>Node.js · SQLite · React</span>
+        </div>
+      </footer>
     </div>
   );
 }
